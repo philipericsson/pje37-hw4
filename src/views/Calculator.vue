@@ -1,7 +1,89 @@
 <template>
-  <div>
-    TODO: Bootstrap grid + Bootstrap components
-  </div>
+  <b-container style="max-width: 700px;">
+
+    <b-row>
+      <b-col class="mx-auto" style="width: 20rem;">
+        <b-card class="mb-3">
+          <b-card-body class="text-center">
+            Calculator output goes here
+          </b-card-body>
+        </b-card>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">C</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">+/-</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">%</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">÷</b-button>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">7</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">8</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">9</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">x</b-button>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">4</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">5</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">6</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">-</b-button>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">1</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">2</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">3</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">+</b-button>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="6">
+        <b-button variant="light" class="w-100 btn-lg mb-3">0</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3">.</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3">=</b-button>
+      </b-col>
+    </b-row>
+
+  </b-container>
 </template>
 
 <script>
