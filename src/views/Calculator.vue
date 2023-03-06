@@ -5,7 +5,7 @@
       <b-col class="mx-auto" style="width: 20rem;">
         <b-card class="mb-3">
           <b-card-body class="text-center">
-            Calculator output goes here
+            {{ formula }}
           </b-card-body>
         </b-card>
       </b-col>
@@ -13,73 +13,73 @@
 
     <b-row>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">C</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="clear">C</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">+/-</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="negate">+/-</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">%</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="percent">%</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">÷</b-button>
-      </b-col>
-    </b-row>
-
-    <b-row>
-      <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">7</b-button>
-      </b-col>
-      <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">8</b-button>
-      </b-col>
-      <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">9</b-button>
-      </b-col>
-      <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">x</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('/')">÷</b-button>
       </b-col>
     </b-row>
 
     <b-row>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">4</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('7')">7</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">5</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('8')">8</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">6</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('9')">9</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">-</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('*')">x</b-button>
       </b-col>
     </b-row>
 
     <b-row>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">1</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('4')">4</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">2</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('5')">5</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">3</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('6')">6</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">+</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('-')">-</b-button>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('1')">1</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('2')">2</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('3')">3</b-button>
+      </b-col>
+      <b-col cols="3">
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('+')">+</b-button>
       </b-col>
     </b-row>
 
     <b-row>
       <b-col cols="6">
-        <b-button variant="light" class="w-100 btn-lg mb-3">0</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('0')">0</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="light" class="w-100 btn-lg mb-3">.</b-button>
+        <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('.')">.</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3">=</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="evaluate">=</b-button>
       </b-col>
     </b-row>
 
@@ -90,7 +90,8 @@
 export default {
   data() {
     return {
-      formula: ''
+      formula: '',
+      // result: ''
     }
   },
   methods: {
@@ -106,6 +107,7 @@ export default {
         let result = eval(this.formula)
         this.formulaAlert = false
         this.formula = result
+        // this.result = result // added by me
       } catch (exception) {
         this.formulaAlert = true
       }
@@ -121,6 +123,10 @@ export default {
     append(value) {
       console.log(value);
       // TODO: append value to this.formula
+      var str = this.formula.toString()
+      var val = value.toString()
+      str = str + val
+      this.formula = str
     },
 
     /*
@@ -135,6 +141,42 @@ export default {
       var str = this.formula.toString()
       str = str.slice(0, -1)
       this.formula = str
+    },
+
+    /*
+     * FUNCTION: clear()
+     * PARAMETERS: none
+     * FUNCTIONALITY: clear() clears the current formula by setting this.formula
+     * to an empty string.
+     */
+    clear() {
+      console.log("clear")
+      this.formula = ''
+      //this.result = ''
+    },
+
+    /*
+     * FUNCTION: negate()
+     * PARAMETERS: none
+     * FUNCTIONALITY: negate() negates the current formula to either +/-.
+     */
+     negate() {
+      var str = this.formula.toString()
+      var negate = '-1*' + str
+      this.formula = negate
+      this.evaluate
+    },
+
+      /*
+     * FUNCTION: percent()
+     * PARAMETERS: none
+     * FUNCTIONALITY: percent() takes the current value and makes it a percentage.
+     */
+     percent() {
+      var str = this.formula.toString()
+      var percent = str + '/100'
+      this.formula = percent
+      this.evaluate
     }
   }
 }
