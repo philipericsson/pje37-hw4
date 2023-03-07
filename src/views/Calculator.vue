@@ -37,7 +37,7 @@
         <b-button variant="light" class="w-100 btn-lg mb-3" v-on:click="append('9')">9</b-button>
       </b-col>
       <b-col cols="3">
-        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('*')">x</b-button>
+        <b-button variant="dark" class="w-100 btn-lg mb-3" v-on:click="append('*')">×</b-button>
       </b-col>
     </b-row>
 
@@ -151,7 +151,6 @@ export default {
     clear() {
       console.log("clear")
       this.formula = ''
-      //this.result = ''
     },
 
     /*
