@@ -122,7 +122,6 @@ export default {
      */
     append(value) {
       console.log(value);
-      // TODO: append value to this.formula
       var str = this.formula.toString()
       var val = value.toString()
       str = str + val
@@ -164,7 +163,7 @@ export default {
       var str = this.formula.toString()
       var negate = '-1*' + str
       this.formula = negate
-      this.evaluate
+      this.evaluate()
     },
 
       /*
@@ -176,7 +175,7 @@ export default {
       var str = this.formula.toString()
       var percent = str + '/100'
       this.formula = percent
-      this.evaluate
+      this.evaluate()
     }
   }
 }
